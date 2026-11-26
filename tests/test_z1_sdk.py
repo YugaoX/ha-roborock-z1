@@ -62,7 +62,7 @@ class SDKTests(unittest.IsolatedAsyncioTestCase):
         return c.ReadOnlyClient(data, Mock())
 
     async def test_real_sdk_account_parsing_and_discovery(self):
-        self.assertEqual(version("python-roborock"), "7.4.2")
+        self.assertEqual(version("python-roborock"), "7.12.0")
         client = self.client()
         schema = [{"id": k, "code": code, "mode": "ro", "type": "VALUE"}
                   for k, code in p.FIELDS.items()] + [{"id": 10000, "code": "id_query"}]

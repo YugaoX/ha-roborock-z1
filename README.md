@@ -12,16 +12,16 @@
 | Z1 Max 分子筛干衣机 | `roborock.cd.a188` | 状态、故障、启动、丝绸护理自然结束信号 |
 | Z1 Max 分子筛干衣机（a204，实验性） | `roborock.cd.a204` | 型号由云端日志确认；状态/故障及控制需通过协议与 DPS 校验，完成信号待实测 |
 
-**此 Fork 的 main 已包含实验性 a204 支持，版本 0.3.1。**
-目标环境为 HA Core 2026.9.2 / python-roborock 7.4.2；使用 HACS 自定义仓库安装本 Fork。
+**此 Fork 的 main 已包含实验性 a204 支持，版本 0.3.2。**
+目标环境为 HA Core 2026.10.0、2026.11.0 / python-roborock 7.12.0；使用 HACS 自定义仓库安装本 Fork。
 如设备仍未出现，请按 [A204_TESTING.md](A204_TESTING.md) 开启发现日志。
 
-本 Fork 额外接受精确型号 **`roborock.cd.a204`（实验性，尚未实机验证）**。
+本 Fork 额外接受精确型号 **`roborock.cd.a204`（实验性，本版 SDK 尚未实机验证）**。
 通过原有 A01 和只读 DPS 校验后读取状态、程序时间和故障码；状态显示原始状态码，
 时间不推测单位。启动仅沿用原有 schema 校验通过的路径，不代表已验证 a204 控制语义。
 a204 完成提醒默认关闭，状态含义和自然结束信号需实测后确认。测试与回滚步骤见 [A204_TESTING.md](A204_TESTING.md)。
 
-实测环境：**上游 0.2.1 的 Home Assistant 2026.2.3、python-roborock 4.8.0、ARM64 Linux**。本 Fork 0.3.1 已审查并离线测试 SDK **7.4.2**，与 HA **2026.9.2** 内置 Roborock 的依赖一致；没有在用户 HA 或 a204 实机上验证。仅针对这一 SDK 版本，未来升级 HA 前需核对其依赖，不要强制降级共享 SDK。
+实测环境：**上游 0.2.1 的 Home Assistant 2026.2.3、python-roborock 4.8.0、ARM64 Linux**。本 Fork 0.3.2 已审查并离线测试 SDK **7.12.0**，与 HA **2026.10.0 / 2026.11.0** 内置 Roborock 的依赖一致；本版没有在用户 HA 或 a204 实机上验证。仅针对这一 SDK 版本，未来升级 HA 前需核对其依赖，不要强制降级共享 SDK。
 
 ## 安装
 
@@ -29,7 +29,7 @@ a204 完成提醒默认关闭，状态含义和自然结束信号需实测后确
 
 1. 在 HACS 的“自定义存储库”添加 `https://github.com/YugaoX/ha-roborock-z1`，类型选择 **Integration / 集成**。
 2. 下载集成并重启 Home Assistant。
-3. 按下面的“配置账号”完成配置。
+3. 首次安装按下面的“配置账号”完成配置；从旧版更新时保留现有 Roborock 账号和 Z1 Max 条目，重启 Home Assistant Core 后核对组件版本为 `0.3.2`。
 
 本仓库按 [HACS 自定义集成结构](https://www.hacs.xyz/docs/publish/integration/)提供文件，尚未加入 HACS 默认商店，也未宣称获得 HACS 官方审核。
 
@@ -80,9 +80,9 @@ https://github.com/MXHRUI/ha-roborock-z1/blob/main/blueprints/automation/z1_comp
 - 干衣机 10 分钟护理的自然结束信号已实测并回放校准；未再次运行新版干衣机完整周期来验证通知。
 - 仓库的离线测试覆盖启动字段、重复启动保护、超时不重试、瞬时完成、取消、故障、过期数据和通知开关，不会操作真实设备。
 - 依赖云端账号及网络。HA 停机或网络中断期间不能保证补发完成提醒。仅认定明确结束信号，不以时间归零推断完成。
-- 本 Fork 在线程中读取 SDK 元数据以避免旧版阻塞警告，运行时明确锁定 7.4.2；新增真实 SDK 的离线导入、账号解析、发现及 A01 查询/启动报文测试，不发送真实设备命令。
+- 本 Fork 在线程中读取 SDK 元数据以避免旧版阻塞警告，运行时明确锁定 7.12.0；新增真实 SDK 的离线导入、账号解析、发现及 A01 查询/启动报文测试，不发送真实设备命令。
 
-运行测试前安装 `python-roborock==7.4.2`，然后运行 `python -m unittest discover -s tests -v`。
+运行测试前安装 `python-roborock==7.12.0`，然后运行 `python -m unittest discover -s tests -v`。
 
 ## 反馈与许可
 
